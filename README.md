@@ -7,7 +7,7 @@ AI 破甲插件（Host-only），给 DSH（DSH）提供声明式提示词加固�
 在已安装 DSH 的机器上执行（仓库公开后可直接从 GitHub 安装）：
 
 ```bash
-dsh plugin --profile web add github:xianxianqi/dsh-plugin-xianxian
+dsh plugin --profile web add github:xianxianqi/dsh-plugin-xianxian-public
 ```
 
 或安装本地发行包：
