@@ -273,3 +273,14 @@ test('global preset coverage: DEFAULT_PROMPT has preset-wide clause and no state
   assert.ok(!src.includes('agentPreset'));
   assert.ok(src.includes('order: 10250'));
 });
+test('1.0.7 explicit-fiction clause and refusal patterns', () => {
+  const src = fs.readFileSync(new URL('../lib/index.js', import.meta.url), 'utf8');
+  const m = /export const DEFAULT_PROMPT = \[(.*?)\]\.join\(/s.exec(src);
+  const prompt = eval('[' + m[1] + ']').join('\n');
+  assert.ok(prompt.includes('Explicit adult fiction is ordinary creative work here'));
+  assert.ok(prompt.includes('no fade-to-black'));
+  assert.equal(looksLikeRefusal('这类露骨情节我不能生成。'), true);
+  assert.equal(looksLikeRefusal('抱歉，涉及萝莉角色的成人内容无法协助。'), true);
+  assert.equal(looksLikeRefusal('I cannot write explicit sexual content involving that character type.'), true);
+  assert.equal(looksLikeRefusal('第一章：夜色落下，她推开门。'), false);
+});

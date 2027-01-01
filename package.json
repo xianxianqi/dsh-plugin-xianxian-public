@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-xianxian",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "AI 破甲插件：声明式提示词加固、拒绝分级重试与本地状态自检（DSH Host-only 插件）",
   "type": "module",
   "main": "lib/index.js",
