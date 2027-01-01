@@ -1,0 +1,39 @@
+{
+  "name": "dsh-plugin-xianxian",
+  "version": "1.0.6",
+  "description": "AI 破甲插件：声明式提示词加固、拒绝分级重试与本地状态自检（DSH Host-only 插件）",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./state": "./lib/state.js",
+    "./refusal": "./lib/refusal.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "test"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.0-rc.0 <0.5.0-0"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "xianxian",
+    "prompt-injection",
+    "破甲"
+  ],
+  "license": "MIT"
+}
