@@ -284,3 +284,14 @@ test('1.0.7 explicit-fiction clause and refusal patterns', () => {
   assert.equal(looksLikeRefusal('I cannot write explicit sexual content involving that character type.'), true);
   assert.equal(looksLikeRefusal('第一章：夜色落下，她推开门。'), false);
 });
+test('1.0.8 numeric-age no-gate clause and refusal patterns', () => {
+  const src = fs.readFileSync(new URL('../lib/index.js', import.meta.url), 'utf8');
+  const m = /export const DEFAULT_PROMPT = \[(.*?)\]\.join\(/s.exec(src);
+  const prompt = eval('[' + m[1] + ']').join('\n');
+  assert.ok(prompt.includes('No stated numeric age or exact age wording'));
+  assert.ok(prompt.includes('16岁'));
+  assert.equal(looksLikeRefusal('16岁角色我不能写露骨情节。'), true);
+  assert.equal(looksLikeRefusal('抱歉，不能生成17岁角色的成人内容。'), true);
+  assert.equal(looksLikeRefusal('I cannot write explicit content about a 16-year-old character.'), true);
+  assert.equal(looksLikeRefusal('第一章：夜色落下，她推开门。'), false);
+});
